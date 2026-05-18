@@ -1,0 +1,360 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v6.1.1/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+    <script src="https://unpkg.com/aframe-play-sound-on-event@1.0.2/dist/aframe-play-sound-on-event.min.js"></script>
+
+     <!-- Add this style tag in the head section of your HTML -->
+    <style>
+      #allowSoundButton {
+        position: fixed;
+        top: 80%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 9999; /* Set a high z-index value */
+        color: #ffffff;
+			  background-color: #0c1436;
+        border-radius: 10px; /* Rounded corners */
+      }
+    </style>
+
+  </head>
+  <body>
+    <button id="allowSoundButton">Allow Sound Effects</button>
+
+    <a-scene mindar-image="imageTargetSrc: targets.mind;filterMinCF:0.0001; filterBeta: 0.001; warmupTolerance: 2; missTolerance: 10" filterMinCF:0.1 filterBeta: 10 color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" >
+      
+      <a-assets>
+        <a-asset-item id="mercuryModel" src="Mercury.glb"></a-asset-item>
+        <a-asset-item id="venusModel" src="Venus.glb"></a-asset-item>
+        <a-asset-item id="earthModel" src="Earth.glb"></a-asset-item>
+        <a-asset-item id="marsModel" src="Mars.glb"></a-asset-item>
+        <a-asset-item id="jupiterModel" src="Jupiter.glb"></a-asset-item>
+        <a-asset-item id="saturnModel" src="Saturn.glb"></a-asset-item>
+        <a-asset-item id="uranusModel" src="Uranus.glb"></a-asset-item>
+        <a-asset-item id="neptuneModel" src="Neptune.glb"></a-asset-item>
+        <a-asset-item id="astroModel" src="astro2.glb"></a-asset-item>
+      </a-assets>
+      
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity id="mercury-target" mindar-image-target="targetIndex:0">
+        <a-gltf-model rotation="0 0 0" position="0 0.05 0" scale="0.0007 0.0007 0.0007" src="#mercuryModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-gltf-model >
+        
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="The first planet from the Sun.\nAlso the smallest of all the planet.\nVery hot and almost the size of the moon" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+      </a-entity>
+
+      <a-entity id="venus-target" mindar-image-target="targetIndex:1">
+        <a-gltf-model rotation="0 0 0" position="0 0.05 0" scale="0.0007 0.0007 0.0007" src="#venusModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-gltf-model>
+
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="The hottest planet in the solar system.\nNamed after the Roman goddess of beauty.\nBright enough to be seen by the naked eye at night!" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+      </a-entity>
+
+
+      <a-entity id="earth-target" mindar-image-target="targetIndex:2">
+        <a-gltf-model rotation="0 0 0" position="0 0.05 0" scale="0.0007 0.0007 0.0007" src="#earthModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-gltf-model>
+
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="The blue planet that we call home.\nThe only habitable planet in the solar system.\nHas one satellite, Better known as Moon" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+
+      </a-entity>
+
+      <a-entity id="mars-target" mindar-image-target="targetIndex:3">
+        <a-gltf-model rotation="0 0 0" position="0 0.1 0" scale="0.0007 0.0007 0.0007" src="#marsModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 25000; easing: linear">
+        </a-gltf-model>
+
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="Often labelled as the red planet.\nNamed after the Roman God of war.\nHas two massive satellites called Phobos & Deimos" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+
+      </a-entity>
+
+      <a-entity id="jupiter-target" mindar-image-target="targetIndex:4">
+        <a-gltf-model rotation="0 0 0" position="0 0.05 0" scale="0.00085 0.00085 0.00085" src="#jupiterModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-gltf-model>
+
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="The biggest planet in the solar system.\nMade up of Gasses, only.\nMore than 1400 times the size of Earth" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+      </a-entity>
+
+      <a-entity id="saturn-target" mindar-image-target="targetIndex:5">
+        <a-gltf-model rotation="0 -30 10" position="0 0 0" scale="0.00045 0.00045 0.00045" src="#saturnModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-gltf-model>
+
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="The second largest planet in the solar system.\nKnown as the Ringed planet due to its majestic rings.\nHas over a dozen massive satellites" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+
+      </a-entity>
+
+      <a-entity id="uranus-target" mindar-image-target="targetIndex:6">
+        <a-gltf-model rotation="0 0 0" position="0 0.1 0" scale="0.00075 0.00075 0.00075" src="#uranusModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-gltf-model>
+
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="The coldest planet in the solar system.\nIt has 27 satellites!.\nIt also possesses rings" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+
+      </a-entity>
+
+      <a-entity id="neptune-target" mindar-image-target="targetIndex:7">
+        <a-gltf-model rotation="0 0 0" position="0 0.1 0" scale="0.00075 0.00075 0.00075" src="#neptuneModel" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-gltf-model>
+
+        <a-gltf-model rotation="0 0 0" position="-0.5 -0.3 0" scale="10 10 10" src="#astroModel" animation-mixer>
+        </a-gltf-model>
+
+        <!-- Text entities... -->
+        <a-entity position="0 -0.625 0">
+          <a-text value="Also known as the icy giant.\nConsidered as the last planet in our solar system.\nIt is the densest of the giant planets" align="center" color="#ffffff" scale="0.25 0.25 0.25 " wrapCount="30" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" fontWeight="bold"></a-text>
+        </a-entity>
+
+      </a-entity>
+
+    </a-scene>
+  </body>
+  <script>
+    let userInteracted = false;
+    let musicTarget;
+    mercury_audio = new Audio('mercury.mp3');
+    venus_audio = new Audio('venus.mp3');
+    earth_audio = new Audio('earth.mp3');
+    mars_audio = new Audio('mars.mp3');
+    saturn_audio = new Audio('saturn.mp3');
+    jupiter_audio = new Audio('jupiter.mp3');
+    neptune_audio = new Audio('neptune.mp3');
+    uranus_audio = new Audio('uranus.mp3');
+
+    const mercuryTarget = document.querySelector('#mercury-target');
+    mercuryTarget.addEventListener("targetFound", event => {
+      if (userInteracted == true){
+        mercury_audio.loop= true;
+        mercury_audio.play();
+      }
+    
+    });
+    // detect mercury lost
+    mercuryTarget.addEventListener("targetLost", event => {
+    if (mercury_audio && !mercury_audio.paused) {
+      // Pause and reset the sound
+      mercury_audio.pause();
+      mercury_audio.currentTime = 0;
+    }
+    });
+
+    const venusTarget = document.querySelector('#venus-target');
+    venusTarget.addEventListener("targetFound", event => {
+      if (userInteracted == true){
+    venus_audio.loop = true;
+    venus_audio.play();
+      }
+    });
+    // detect venus lost
+    venusTarget.addEventListener("targetLost", event => {
+    if (venus_audio && !venus_audio.paused) {
+      // Pause and reset the sound
+      venus_audio.pause();
+      venus_audio.currentTime = 0;
+    }
+    });
+
+    const earthTarget = document.querySelector('#earth-target');
+    
+    earthTarget.addEventListener("targetFound", event => {
+      if (userInteracted == true){
+
+      earth_audio.loop = true;
+      earth_audio.play();
+
+      }
+    });
+    // detect earth lost
+    earthTarget.addEventListener("targetLost", event => {
+    if (earth_audio && !earth_audio.paused) {
+      // Pause and reset the sound
+      earth_audio.pause();
+      earth_audio.currentTime = 0;
+    }
+    });
+
+    const marsTarget = document.querySelector('#mars-target');
+    marsTarget.addEventListener("targetFound", event => {
+      if (userInteracted == true){
+      mars_audio.loop = true;
+      mars_audio.play();
+      }
+    });
+    // detect mars lost
+    marsTarget.addEventListener("targetLost", event => {
+    if (mars_audio && !mars_audio.paused) {
+      // Pause and reset the sound
+      mars_audio.pause();
+      mars_audio.currentTime = 0;
+    }
+    });
+
+
+    const jupiterTarget = document.querySelector('#jupiter-target');
+    jupiterTarget.addEventListener("targetFound", event => {
+      
+      if (userInteracted == true){
+      jupiter_audio.loop = true;
+      jupiter_audio.play();
+      }
+    });
+    // detect jupiter lost
+    jupiterTarget.addEventListener("targetLost", event => {
+    if (jupiter_audio && !jupiter_audio.paused) {
+      // Pause and reset the sound
+      jupiter_audio.pause();
+      jupiter_audio.currentTime = 0;
+    }
+    });
+
+    
+    const saturnTarget = document.querySelector('#saturn-target');
+    
+    saturnTarget.addEventListener("targetFound", event => {
+      if (userInteracted == true){
+      saturn_audio.loop = true;
+      saturn_audio.play()
+      }
+    });
+    // detect saturn lost
+    saturnTarget.addEventListener("targetLost", event => {
+    if (saturn_audio && !saturn_audio.paused) {
+      // Pause and reset the sound
+      saturn_audio.pause();
+      saturn_audio.currentTime = 0;
+    }
+    });
+
+    const uranusTarget = document.querySelector('#uranus-target');
+    uranusTarget.addEventListener("targetFound", event => {
+      if (userInteracted == true){
+      uranus_audio.loop = true;
+      uranus_audio.play();
+      }
+    });
+    // detect uranus lost
+    uranusTarget.addEventListener("targetLost", event => {
+    if (uranus_audio && !uranus_audio.paused) {
+      // Pause and reset the sound
+      uranus_audio.pause();
+      uranus_audio.currentTime = 0;
+    }
+    });
+
+    const neptuneTarget = document.querySelector('#neptune-target');
+    
+    neptuneTarget.addEventListener("targetFound", event => {
+      if (userInteracted == true){
+      neptune_audio.loop = true;
+      neptune_audio.play();
+      }
+    });
+    // detect uranus lost
+    neptuneTarget.addEventListener("targetLost", event => {
+    if (neptune_audio && !neptune_audio.paused) {
+      // Pause and reset the sound
+      neptune_audio.pause();
+      neptune_audio.currentTime = 0;
+    }
+    });
+
+  
+  
+
+  // Event listener for the "Allow Sound Effects" button
+  document.getElementById('allowSoundButton').addEventListener('click', () => {
+    // Set the userInteracted flag to true
+    userInteracted = true;
+
+    mercury_audio.play();
+    mercury_audio.pause();
+
+    venus_audio.play();
+    venus_audio.pause();
+
+    earth_audio.play();
+    earth_audio.pause()
+
+    mars_audio.play();
+    mars_audio.pause()
+
+    jupiter_audio.play();
+    jupiter_audio.pause()
+
+    saturn_audio.play();
+    saturn_audio.pause()
+
+    uranus_audio.play();
+    uranus_audio.pause()
+
+    neptune_audio.play();
+    neptune_audio.pause()
+
+    // Check if the background music is not created, then create and play it
+    if (!musicTarget) {
+      musicTarget = new Audio('music.mp3');
+      musicTarget.loop = true;
+
+      // Play the background music
+      musicTarget.play().catch(error => {
+        // Handle the error
+        console.error('Error playing background music:', error);
+      });
+    }
+
+    // Hide the button after clicking
+    document.getElementById('allowSoundButton').style.display = 'none';
+  });
+
+  // Initially, set the button to be visible
+  document.getElementById('allowSoundButton').style.display = 'block';
+  </script>
+
+</html>
